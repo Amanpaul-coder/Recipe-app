@@ -1,0 +1,397 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #2b1d0f;
+    color: #fff;
+}
+
+/* --- HEADER & NAV --- */
+header {
+    background-color: #212121;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header nav h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#userGreeting {
+    color: #ffd700;
+    font-weight: 600;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #555;
+    color: #fff;
+}
+
+.status-badge.premium {
+    background-color: #ffd700;
+    color: #000;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#logoutBtn {
+    padding: 6px 12px;
+    background-color: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#logoutBtn:hover {
+    background-color: #fff;
+    color: #2b1d0f;
+}
+
+/* Search Bar */
+.search-form {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    padding: 0 20px;
+}
+
+.searchBox {
+    flex-grow: 1;
+    max-width: 400px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    outline: none;
+}
+
+.searchbtn {
+    padding: 10px 20px;
+    background-color: #f44336;
+    color: #fff;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.searchbtn:hover {
+    background-color: #d32f2f;
+}
+
+/* --- RECIPE GRID --- */
+.recipe-container {
+    text-align: center;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 20px;
+    max-width: 1800px;
+}
+
+.recipe {
+    background-color: #fff;
+    color: #000;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe:hover {
+    transform: translateY(-5px);
+}
+
+.recipe img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.recipe h3 {
+    font-size: 20px;
+    margin: 15px 10px 5px;
+}
+
+.recipe p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.recipe button {
+    margin: auto 15px 15px;
+    padding: 10px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.recipe button:hover {
+    background-color: #d32f2f;
+}
+
+/* --- RECIPE DETAILS MODAL --- */
+.recipe-details {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #3e2c1c; /* Darker brown */
+    border-radius: 12px;
+    width: 90%;
+    max-width: 1200px;
+    height: 80%;
+    padding: 20px;
+    z-index: 100;
+    overflow-y: scroll;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.recipe-details::-webkit-scrollbar {
+    width: 8px;
+}
+.recipe-details::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+}
+
+.recipe-details-content {
+    padding: 20px;
+}
+
+.recipeName {
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: underline;
+    margin-bottom: 20px;
+    color: #ffd700;
+}
+
+.ingredientList li {
+    margin: 5px 0 5px 20px;
+}
+
+.recipeInstructions p {
+    line-height: 1.6;
+    margin-top: 10px;
+    white-space: pre-line;
+}
+
+.recipe-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f44336;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* YouTube Link (Unlocked) */
+.recipe-youtube-link {
+    margin-top: 25px;
+    text-align: center;
+}
+.recipe-youtube-link a {
+    text-decoration: none;
+    color: white;
+    background-color: #ff0000;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Locked Button */
+.locked-btn {
+    margin-top: 25px;
+    background-color: #555;
+    padding: 12px;
+    border-radius: 25px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #777;
+    transition: 0.3s;
+}
+.locked-btn:hover {
+    background-color: #444;
+}
+
+/* --- LOGIN SCREEN --- */
+.login-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 350px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: none;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #f44336;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* --- SUBSCRIPTION MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sub-box {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    color: #333;
+    animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.sub-header {
+    background: #ffd700;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sub-header h2 { font-size: 20px; margin: 0; }
+
+.close-sub-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.sub-content { padding: 25px; text-align: center; }
+
+.price-tag {
+    font-size: 28px;
+    font-weight: bold;
+    color: #f44336;
+    margin: 15px 0;
+}
+
+.features {
+    list-style: none;
+    text-align: left;
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.features li { margin-bottom: 8px; }
+
+#paymentForm input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.card-details { display: flex; gap: 10px; }
+
+.pay-btn {
+    width: 100%;
+    padding: 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+.pay-btn:hover { background: #218838; }
